@@ -1,14 +1,8 @@
-import { useGLTF } from "@react-three/drei/native";
 import { StatusBar } from "expo-status-bar";
 import { FC, Suspense } from "react";
 import { StyleSheet, View } from "react-native";
-import modelPath from "./assets/Box.glb";
 import { Canvas } from "@react-three/fiber/native";
-
-const Model: FC = (props) => {
-  const gltf = useGLTF(modelPath);
-  return <primitive {...props} object={gltf.scene} />;
-};
+import { Environment } from "@react-three/drei/native";
 
 export default function App() {
   return (
@@ -16,8 +10,12 @@ export default function App() {
       <Canvas style={{ height: 300, width: 300, backgroundColor: "green" }}>
         <ambientLight />
         <Suspense>
-          <Model />
+          <mesh>
+            <sphereGeometry args={[1, 32, 32]} />
+            <meshStandardMaterial color="orange" />
+          </mesh>
         </Suspense>
+        <Environment preset="city" />
       </Canvas>
       <StatusBar style="auto" />
     </View>
