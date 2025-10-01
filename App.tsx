@@ -1,4 +1,4 @@
-import { useGLTF } from "@react-three/drei/native";
+import { OrbitControls, useGLTF } from "@react-three/drei/native";
 import { StatusBar } from "expo-status-bar";
 import { FC, Suspense } from "react";
 import { StyleSheet, View } from "react-native";
@@ -13,10 +13,12 @@ const Model: FC = (props) => {
 export default function App() {
   return (
     <View style={styles.container}>
-      <Canvas style={{ height: 300, width: 300, backgroundColor: "green" }}>
+      <Canvas style={{ width: 300, backgroundColor: "gray" }}>
         <ambientLight />
+        <directionalLight position={[10, 10, 5]} intensity={1} />
         <Suspense>
           <Model />
+          <OrbitControls />
         </Suspense>
       </Canvas>
       <StatusBar style="auto" />
